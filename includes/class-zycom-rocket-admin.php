@@ -379,8 +379,8 @@ class ZYCOM_Rocket_Admin {
         echo '</div>';
         echo '<div id="zyr-preload-wrap" class="zyr-progress-wrap" style="display:none"><div class="zyr-bar"><div id="zyr-preload-fill" class="zyr-fill"></div></div><p id="zyr-preload-meta" class="zyr-hint"></p></div>';
         echo '<div class="zyr-status-list">';
-        echo '<div><span>Drop-in (`advanced-cache.php`):</span><strong>' . ( $cstats['dropin_active'] ? 'Active' : 'Inactive' ) . '</strong></div>';
-        echo '<div><span>`WP_CACHE` Constant:</span><strong>' . ( $cstats['wp_cache_on'] ? 'Enabled' : 'Disabled (Check wp-config.php)' ) . '</strong></div>';
+        echo '<div><span>Drop-in (<code>advanced-cache.php</code>):</span><strong>' . ( $cstats['dropin_active'] ? 'Active' : 'Inactive' ) . '</strong></div>';
+        echo '<div><span><code>WP_CACHE</code> Constant:</span><strong>' . ( $cstats['wp_cache_on'] ? 'Enabled' : 'Disabled (Check wp-config.php)' ) . '</strong></div>';
         echo '<div><span>Cache Directory Writable:</span><strong>' . ( $cstats['writable'] ? 'Yes' : 'No' ) . '</strong></div>';
         echo '</div></div></div>';
         echo '</section>';
@@ -458,7 +458,7 @@ class ZYCOM_Rocket_Admin {
         } else {
             echo '<div class="zyr-table-wrap"><table class="zyr-table"><thead><tr><th>Time (UTC)</th><th>Scope</th><th>Size</th><th>Result</th></tr></thead><tbody>';
             foreach ( $tlogs as $lg ) {
-                echo '<tr><td>' . esc_html( gmdate( 'Y-m-d H:i', (int) $lg['time'] ) ) . '</td><td>' . esc_html( $lg['scope'] ) . '</td><td>' . esc_html( $lg['size'] ) . '</td><td><span class="zyr-badge ' . ( ! empty( $lg['ok'] ) ? 'ok' : 'fail' ) . '">' . esc_html( $lg['message'] ) . '</span></td></tr>';
+                echo '<tr><td data-label="Time">' . esc_html( gmdate( 'Y-m-d H:i', (int) $lg['time'] ) ) . '</td><td data-label="Scope">' . esc_html( $lg['scope'] ) . '</td><td data-label="Size">' . esc_html( $lg['size'] ) . '</td><td data-label="Result"><span class="zyr-badge ' . ( ! empty( $lg['ok'] ) ? 'ok' : 'fail' ) . '">' . esc_html( $lg['message'] ) . '</span></td></tr>';
             }
             echo '</tbody></table></div>';
         }
@@ -499,7 +499,7 @@ class ZYCOM_Rocket_Admin {
         ];
         echo '<div class="zyr-table-wrap"><table class="zyr-table"><thead><tr><th>Item</th><th>Count</th><th>Action</th></tr></thead><tbody>';
         foreach ( $db_rows as $dk => $dl ) {
-            echo '<tr><td>' . esc_html( $dl ) . '</td><td id="zyr-db-' . esc_attr( $dk ) . '">' . (int) $dstats[ $dk ] . '</td><td><button type="button" class="zyr-btn zyr-btn-xs zyr-btn-ghost zyr-db-btn" data-target="' . esc_attr( $dk ) . '">Clean</button></td></tr>';
+            echo '<tr><td data-label="Item">' . esc_html( $dl ) . '</td><td data-label="Count" id="zyr-db-' . esc_attr( $dk ) . '">' . (int) $dstats[ $dk ] . '</td><td data-label="Action"><button type="button" class="zyr-btn zyr-btn-xs zyr-btn-ghost zyr-db-btn" data-target="' . esc_attr( $dk ) . '">Clean</button></td></tr>';
         }
         echo '</tbody></table></div>';
         echo '<div style="margin-top:12px"><button type="button" class="zyr-btn zyr-btn-primary zyr-db-btn" data-target="all">Clean All Items (' . (int) $dstats['total'] . ')</button></div>';
@@ -516,7 +516,7 @@ class ZYCOM_Rocket_Admin {
         if ( ! empty( $mrep['quarantined'] ) ) {
             echo '<h3 class="zyr-sub-h">Quarantined Files</h3><div class="zyr-table-wrap"><table class="zyr-table"><tbody>';
             foreach ( $mrep['quarantined'] as $qf ) {
-                echo '<tr><td><code>' . esc_html( $qf['original_rel'] ) . '</code></td><td><button type="button" class="zyr-btn zyr-btn-xs zyr-btn-ghost zyr-mw-restore" data-qname="' . esc_attr( $qf['name'] ) . '">Restore</button></td></tr>';
+                echo '<tr><td data-label="File"><code>' . esc_html( $qf['original_rel'] ) . '</code></td><td data-label="Action"><button type="button" class="zyr-btn zyr-btn-xs zyr-btn-ghost zyr-mw-restore" data-qname="' . esc_attr( $qf['name'] ) . '">Restore</button></td></tr>';
             }
             echo '</tbody></table></div>';
         }

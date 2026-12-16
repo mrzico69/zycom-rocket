@@ -86,3 +86,31 @@
 .zyr-code-line.active { background: rgba(239,68,68,.25); }
 .zyr-code-num { color: #94a3b8; user-select: none; min-width: 34px; }
 @media (max-width: 960px) { .zyr-kpis, .zyr-grid-2, .zyr-preset-grid { grid-template-columns: 1fr; } }
+@media (max-width: 782px) {
+    .zyr-wrap { margin: 10px 10px 28px 0; }
+    .zyr-topbar { padding: 14px; }
+    .zyr-top-actions { width: 100%; }
+    .zyr-top-actions .zyr-btn { flex: 1 1 auto; height: 42px; }
+    .zyr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .zyr-kpi { padding: 12px 14px; }
+    .zyr-kpi strong { font-size: 19px; }
+    .zyr-card { padding: 14px; }
+    .zyr-btn { height: 42px; }
+    .zyr-btn-xs { height: 34px; }
+    .zyr-btn-row .zyr-btn { flex: 1 1 auto; }
+    .zyr-field input, .zyr-field select, .zyr-field textarea { font-size: 16px; min-height: 42px; }
+    .zyr-save-bar { justify-content: stretch; }
+    .zyr-save-bar .zyr-btn { width: 100%; }
+
+    .zyr-table thead { display: none; }
+    .zyr-table tbody, .zyr-table tr, .zyr-table td { display: block; width: 100%; }
+    .zyr-table tr { padding: 10px 0; border-bottom: 4px solid #f1f5f9; }
+    .zyr-table td {
+        padding: 6px 0; border-bottom: 1px solid #f8fafc;
+        display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: right;
+    }
+    .zyr-table td:last-child { border-bottom: 0; }
+    .zyr-table td::before {
+        content: attr(data-label); font-size: 11.5px; font-weight: 600; color: #64748b; text-align: left; flex-shrink: 0;
+    }
+}

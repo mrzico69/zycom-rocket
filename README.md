@@ -10,7 +10,7 @@ Free, universal WordPress speed, caching, image/database optimization, security 
 
 ## Download
 
-- **Ready-to-Upload WordPress ZIP:** [Download `zycom-rocket.zip` (v1.0.1)](https://github.com/mrzico69/zycom-rocket/releases/latest/download/zycom-rocket.zip)
+- **Ready-to-Upload WordPress ZIP:** [Download `zycom-rocket.zip` (v1.0.2)](https://github.com/mrzico69/zycom-rocket/releases/latest/download/zycom-rocket.zip)
 - **All Releases:** [Releases Page](https://github.com/mrzico69/zycom-rocket/releases)
 
 ---

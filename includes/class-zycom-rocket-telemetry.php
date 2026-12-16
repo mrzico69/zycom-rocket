@@ -63,7 +63,7 @@ class ZYCOM_Rocket_Telemetry {
             'site_url'       => home_url(),
             'site_name'      => get_bloginfo( 'name' ),
             'plugin_slug'    => 'zycom-rocket',
-            'plugin_version' => defined( 'ZYCOM_ROCKET_VERSION' ) ? ZYCOM_ROCKET_VERSION : '1.0.1',
+            'plugin_version' => defined( 'ZYCOM_ROCKET_VERSION' ) ? ZYCOM_ROCKET_VERSION : '1.0.2',
             'wp_version'     => get_bloginfo( 'version' ),
             'wc_version'     => defined( 'WC_VERSION' ) ? WC_VERSION : '',
             'php_version'    => PHP_VERSION,

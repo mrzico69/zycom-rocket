@@ -139,7 +139,7 @@
     const renderTgLogs = (logs) => {
         const box = document.getElementById('zyr-tg-logs');
         if (!box || !Array.isArray(logs) || !logs.length) return;
-        box.innerHTML = `<div class="zyr-table-wrap"><table class="zyr-table"><thead><tr><th>Time (UTC)</th><th>Scope</th><th>Size</th><th>Result</th></tr></thead><tbody>${logs.map((lg) => `<tr><td>${esc(new Date((lg.time || 0) * 1000).toISOString().slice(0, 16).replace('T', ' '))}</td><td>${esc(lg.scope)}</td><td>${esc(lg.size)}</td><td><span class="zyr-badge ${lg.ok ? 'ok' : 'fail'}">${esc(lg.message)}</span></td></tr>`).join('')}</tbody></table></div>`;
+        box.innerHTML = `<div class="zyr-table-wrap"><table class="zyr-table"><thead><tr><th>Time (UTC)</th><th>Scope</th><th>Size</th><th>Result</th></tr></thead><tbody>${logs.map((lg) => `<tr><td data-label="Time">${esc(new Date((lg.time || 0) * 1000).toISOString().slice(0, 16).replace('T', ' '))}</td><td data-label="Scope">${esc(lg.scope)}</td><td data-label="Size">${esc(lg.size)}</td><td data-label="Result"><span class="zyr-badge ${lg.ok ? 'ok' : 'fail'}">${esc(lg.message)}</span></td></tr>`).join('')}</tbody></table></div>`;
     };
 
     document.getElementById('zyr-tg-form')?.addEventListener('submit', async (e) => {
@@ -266,10 +266,10 @@
         }
         box.innerHTML = `<div class="zyr-table-wrap" style="margin-top:12px"><table class="zyr-table"><thead><tr><th>Severity</th><th>File</th><th>Issue</th><th>Actions</th></tr></thead><tbody>${findings.map((f) => `
             <tr>
-                <td><span class="zyr-badge ${esc(f.severity)}">${esc(f.severity)}</span></td>
-                <td><code>${esc(f.file)}:${esc(f.line)}</code></td>
-                <td>${esc(f.rule)}</td>
-                <td>
+                <td data-label="Severity"><span class="zyr-badge ${esc(f.severity)}">${esc(f.severity)}</span></td>
+                <td data-label="File"><code>${esc(f.file)}:${esc(f.line)}</code></td>
+                <td data-label="Issue">${esc(f.rule)}</td>
+                <td data-label="Actions">
                     ${f.line > 0 ? `<button type="button" class="zyr-btn zyr-btn-xs zyr-btn-ghost zyr-mw-snippet" data-file="${esc(f.file)}" data-line="${esc(f.line)}">Code</button> ` : ''}
                     <button type="button" class="zyr-btn zyr-btn-xs zyr-btn-ghost zyr-mw-ignore" data-file="${esc(f.file)}">Ignore</button>
                     ${f.can_quarantine ? ` <button type="button" class="zyr-btn zyr-btn-xs zyr-btn-danger zyr-mw-quarantine" data-file="${esc(f.file)}">Quarantine</button>` : ''}

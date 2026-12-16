@@ -3,7 +3,7 @@
  * Plugin Name: ZYCOM Rocket — Universal Speed, Cache, Image/DB Optimizer & Daily Telegram Backup
  * Plugin URI:  https://github.com/mrzico69/zycom-rocket
  * Description: Free all-in-one WordPress speed & caching suite for any host: static gzip page cache, Delay/Defer JS, CSS optimization, YouTube facade, WebP images, DB cleaner, site health, malware scanner, and low-resource daily Telegram backups.
- * Version:     1.0.0
+ * Version:     1.0.1
  * Author:      ZYCOM
  * Author URI:  https://github.com/mrzico69
  * License:     GPLv2 or later
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'ZYCOM_ROCKET_VERSION', '1.0.0' );
+define( 'ZYCOM_ROCKET_VERSION', '1.0.1' );
 define( 'ZYCOM_ROCKET_FILE', __FILE__ );
 define( 'ZYCOM_ROCKET_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ZYCOM_ROCKET_URL', plugin_dir_url( __FILE__ ) );

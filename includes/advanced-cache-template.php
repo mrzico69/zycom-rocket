@@ -44,12 +44,18 @@ if ( ! defined( 'ABSPATH' ) ) {
         }
     }
 
-    // Bypass logged-in users and active WooCommerce carts/sessions.
+    // Bypass logged-in users, password-protected posts, comment authors, and active WooCommerce carts.
     if ( ! empty( $_COOKIE ) ) {
         foreach ( $_COOKIE as $cname => $cval ) {
             if ( preg_match( '/^(wordpress_logged_in_|comment_author_|wp-postpass_|woocommerce_items_in_cart|wp_woocommerce_session_)/i', (string) $cname ) ) {
                 if ( $cname === 'woocommerce_items_in_cart' && (string) $cval === '0' ) {
                     continue;
+                }
+                if ( $cname === 'wp_woocommerce_session_' || strpos( (string) $cname, 'wp_woocommerce_session_' ) === 0 ) {
+                    // Only bypass if cart items exist or session cookie is actively populated with items.
+                    if ( empty( $_COOKIE['woocommerce_items_in_cart'] ) || (string) $_COOKIE['woocommerce_items_in_cart'] === '0' ) {
+                        continue;
+                    }
                 }
                 return;
             }
@@ -95,13 +101,18 @@ if ( ! defined( 'ABSPATH' ) ) {
         return;
     }
 
+    while ( ob_get_level() > 0 ) {
+        ob_end_clean();
+    }
+
     $accept_enc = strtolower( (string) ( $_SERVER['HTTP_ACCEPT_ENCODING'] ?? '' ) );
+    $zlib_on    = filter_var( ini_get( 'zlib.output_compression' ), FILTER_VALIDATE_BOOLEAN );
     header( 'X-ZYCOM-Cache: HIT' );
     header( 'X-ZYCOM-Bucket: ' . $bucket );
     header( 'Vary: Accept-Encoding' . ( ! empty( $cfg['mobile_split'] ) ? ', User-Agent' : '' ) );
     header( 'Content-Type: text/html; charset=UTF-8' );
 
-    if ( strpos( $accept_enc, 'gzip' ) !== false && is_file( $gz_file ) && is_readable( $gz_file ) ) {
+    if ( ! $zlib_on && strpos( $accept_enc, 'gzip' ) !== false && is_file( $gz_file ) && is_readable( $gz_file ) ) {
         header( 'Content-Encoding: gzip' );
         header( 'Content-Length: ' . filesize( $gz_file ) );
         readfile( $gz_file );

@@ -135,6 +135,12 @@ class ZYCOM_Rocket_Frontend {
         if ( $this->matches_list( $handle . ' ' . $src, 'defer_js_excludes' ) ) {
             return $tag;
         }
+        if ( function_exists( 'wp_scripts' ) ) {
+            $after = wp_scripts()->get_data( $handle, 'after' );
+            if ( ! empty( $after ) ) {
+                return $tag;
+            }
+        }
         return preg_replace( '/<script\b/i', '<script defer', $tag, 1 );
     }
 
@@ -252,15 +258,19 @@ class ZYCOM_Rocket_Frontend {
 
             if ( $add_dims && $uploads && stripos( $tag, 'width=' ) === false && stripos( $tag, 'height=' ) === false ) {
                 if ( preg_match( '/\bsrc=["\']([^"\']+)["\']/i', $tag, $sm ) ) {
-                    $src = $sm[1];
-                    $sh  = strtolower( (string) wp_parse_url( $src, PHP_URL_HOST ) );
-                    if ( ( $sh === '' || $sh === $home_host ) && ! empty( $uploads['baseurl'] ) && ! empty( $uploads['basedir'] ) && strpos( $src, $uploads['baseurl'] ) === 0 ) {
-                        $rel  = substr( $src, strlen( $uploads['baseurl'] ) );
-                        $file = $uploads['basedir'] . $rel;
-                        if ( is_file( $file ) ) {
-                            $info = @getimagesize( $file );
-                            if ( is_array( $info ) && ! empty( $info[0] ) && ! empty( $info[1] ) ) {
-                                $tag = preg_replace( '/<img\b/i', '<img width="' . (int) $info[0] . '" height="' . (int) $info[1] . '"', $tag, 1 );
+                    $src      = $sm[1];
+                    $sh       = strtolower( (string) wp_parse_url( $src, PHP_URL_HOST ) );
+                    $src_path = (string) wp_parse_url( $src, PHP_URL_PATH );
+                    $base_path = (string) wp_parse_url( (string) $uploads['baseurl'], PHP_URL_PATH );
+                    if ( ( $sh === '' || $sh === $home_host ) && $base_path !== '' && ! empty( $uploads['basedir'] ) && strpos( $src_path, $base_path ) === 0 ) {
+                        $rel = substr( $src_path, strlen( $base_path ) );
+                        if ( strpos( $rel, '..' ) === false ) {
+                            $file = $uploads['basedir'] . $rel;
+                            if ( is_file( $file ) ) {
+                                $info = @getimagesize( $file );
+                                if ( is_array( $info ) && ! empty( $info[0] ) && ! empty( $info[1] ) ) {
+                                    $tag = preg_replace( '/<img\b/i', '<img width="' . (int) $info[0] . '" height="' . (int) $info[1] . '"', $tag, 1 );
+                                }
                             }
                         }
                     }
@@ -312,7 +322,7 @@ class ZYCOM_Rocket_Frontend {
         $site_host = strtolower( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) );
         $origins   = [];
 
-        if ( preg_match_all( '#(?:src|href)=["\'](https?://[^/"\'\s>]+)#i', $html, $matches ) ) {
+        if ( preg_match_all( '#<(?:script|link)\b[^>]+(?:src|href)=["\'](https?://[^/"\'\s>]+)#i', $html, $matches ) ) {
             foreach ( $matches[1] as $origin ) {
                 $h = strtolower( (string) wp_parse_url( $origin, PHP_URL_HOST ) );
                 if ( $h !== '' && $h !== $site_host && strpos( $h, 'w3.org' ) === false ) {
@@ -348,8 +358,11 @@ class ZYCOM_Rocket_Frontend {
             $attrs = $m[1];
             $body  = $m[2];
 
-            if ( preg_match( '/\btype=["\'](application\/ld\+json|application\/json|speculationrules|module)["\']/i', $attrs ) ) {
-                return $m[0];
+            if ( preg_match( '/\btype=["\']([^"\']+)["\']/i', $attrs, $tm ) ) {
+                $stype = strtolower( trim( $tm[1] ) );
+                if ( ! in_array( $stype, [ 'text/javascript', 'application/javascript', 'application/ecmascript', 'text/ecmascript' ], true ) ) {
+                    return $m[0];
+                }
             }
             if ( stripos( $attrs, 'zycom-no-delay' ) !== false || stripos( $m[0], 'zycomRocketDelay' ) !== false ) {
                 return $m[0];

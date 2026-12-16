@@ -156,8 +156,8 @@ class ZYCOM_Rocket_Images {
             }
         }
 
-        $uploads_dir = wp_upload_dir();
-        $uploads_base = trailingslashit( $uploads_dir['basedir'] );
+        $uploads_dir  = wp_upload_dir();
+        $uploads_base = str_replace( '\\', '/', trailingslashit( $uploads_dir['basedir'] ) );
         $total_saved  = 0;
         $webp_count   = 0;
 
@@ -166,8 +166,9 @@ class ZYCOM_Rocket_Images {
             if ( $orig_size <= 0 ) {
                 continue;
             }
-            if ( $keep_backups && strpos( $path, $uploads_base ) === 0 ) {
-                $rel         = substr( $path, strlen( $uploads_base ) );
+            $path_norm = str_replace( '\\', '/', $path );
+            if ( $keep_backups && strpos( $path_norm, $uploads_base ) === 0 ) {
+                $rel         = substr( $path_norm, strlen( $uploads_base ) );
                 $backup_path = trailingslashit( ZYCOM_Rocket::img_backup_dir() ) . $rel;
                 if ( ! is_file( $backup_path ) ) {
                     wp_mkdir_p( dirname( $backup_path ) );

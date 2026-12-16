@@ -150,6 +150,16 @@ class ZYCOM_Rocket_Cache {
         if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) {
             return;
         }
+        if ( function_exists( 'post_password_required' ) && post_password_required() ) {
+            return;
+        }
+        if ( ! empty( $_COOKIE ) ) {
+            foreach ( $_COOKIE as $cname => $cval ) {
+                if ( preg_match( '/^(comment_author_|wp-postpass_)/i', (string) $cname ) ) {
+                    return;
+                }
+            }
+        }
 
         $uri_raw = (string) ( $_SERVER['REQUEST_URI'] ?? '/' );
         $parts   = @parse_url( $uri_raw );
@@ -195,6 +205,13 @@ class ZYCOM_Rocket_Cache {
         }
         if ( defined( 'DONOTCACHEPAGE' ) && DONOTCACHEPAGE ) {
             return $html;
+        }
+        if ( function_exists( 'headers_list' ) ) {
+            foreach ( headers_list() as $hdr ) {
+                if ( stripos( $hdr, 'Set-Cookie:' ) === 0 && preg_match( '/wordpress_|wp-postpass|woocommerce_items_in_cart|woocommerce_cart_hash/i', $hdr ) ) {
+                    return $html;
+                }
+            }
         }
 
         $scheme    = is_ssl() ? 'https' : 'http';
@@ -485,10 +502,17 @@ class ZYCOM_Rocket_Cache {
         $desktop_ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; ZYCOMRocketPreload) AppleWebKit/537.36 Chrome/126.0 Safari/537.36';
         $mobile_ua  = 'Mozilla/5.0 (Linux; Android 14; ZYCOMRocketPreload) AppleWebKit/537.36 Chrome/126.0 Mobile Safari/537.36';
         $warm_mob   = (bool) ZYCOM_Rocket_Settings::get( 'preload_mobile_ua', true );
+        $started    = microtime( true );
 
-        foreach ( $slice as $url ) {
+        while ( ! empty( $slice ) ) {
+            if ( ( microtime( true ) - $started ) > 15.0 ) {
+                // Push unprocessed slice back so nothing is skipped on slow servers.
+                $queue = array_merge( $slice, $queue );
+                break;
+            }
+            $url  = array_shift( $slice );
             $resp = wp_remote_get( $url, [
-                'timeout'     => 10,
+                'timeout'     => 6,
                 'redirection' => 2,
                 'sslverify'   => false,
                 'user-agent'  => $desktop_ua,
@@ -500,9 +524,9 @@ class ZYCOM_Rocket_Cache {
             } else {
                 $state['errors']++;
             }
-            if ( $warm_mob ) {
+            if ( $warm_mob && ( microtime( true ) - $started ) <= 15.0 ) {
                 wp_remote_get( $url, [
-                    'timeout'     => 8,
+                    'timeout'     => 6,
                     'redirection' => 2,
                     'sslverify'   => false,
                     'user-agent'  => $mobile_ua,

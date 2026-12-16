@@ -59,16 +59,17 @@ class ZYCOM_Rocket_Telegram_Backup {
         $bot_user = '@' . $me_json['result']['username'];
 
         // 2. Send immediate confirmation message to the user's Telegram chat.
-        $site  = wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ?: home_url();
-        $hour  = str_pad( (string) (int) ZYCOM_Rocket_Settings::get( 'telegram_backup_hour', 3 ), 2, '0', STR_PAD_LEFT ) . ':00';
-        $scope = ZYCOM_Rocket_Settings::get( 'telegram_backup_scope', 'db_only' ) === 'db_and_files'
+        $site    = wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ?: home_url();
+        $enabled = (bool) ZYCOM_Rocket_Settings::get( 'telegram_enabled', false );
+        $hour    = str_pad( (string) (int) ZYCOM_Rocket_Settings::get( 'telegram_backup_hour', 3 ), 2, '0', STR_PAD_LEFT ) . ':00';
+        $scope   = ZYCOM_Rocket_Settings::get( 'telegram_backup_scope', 'db_only' ) === 'db_and_files'
             ? 'Database + Themes & Plugins'
             : 'Database (.sql.gz)';
 
         $text = "✅ ZYCOM Rocket Backup Connected!\n"
             . "Site: {$site}\n"
             . "Bot: {$bot_user}\n"
-            . "Daily Schedule: {$hour} (Site Time)\n"
+            . "Schedule: " . ( $enabled ? "Daily at {$hour} (Site Time)" : 'Manual only (daily toggle is OFF)' ) . "\n"
             . "Scope: {$scope}";
 
         $sent = $this->send_message( $bot_token, $chat_id, $text );
@@ -210,7 +211,10 @@ class ZYCOM_Rocket_Telegram_Backup {
             . "SET NAMES utf8mb4;\nSET foreign_key_checks = 0;\n\n";
         gzwrite( $gz, $header );
 
-        $tables = $wpdb->get_col( 'SHOW TABLES' );
+        $tables = $wpdb->get_col( "SHOW FULL TABLES WHERE Table_type = 'BASE TABLE'" );
+        if ( empty( $tables ) ) {
+            $tables = $wpdb->get_col( 'SHOW TABLES' );
+        }
         if ( is_array( $tables ) ) {
             foreach ( $tables as $table ) {
                 $safe_table = str_replace( '`', '``', (string) $table );
@@ -283,8 +287,10 @@ class ZYCOM_Rocket_Telegram_Backup {
                 if ( ! $item->isFile() ) {
                     continue;
                 }
-                $path = $item->getPathname();
-                if ( strpos( $path, '/node_modules/' ) !== false || strpos( $path, '/.git/' ) !== false ) {
+                $path      = $item->getPathname();
+                $path_norm = str_replace( '\\', '/', $path );
+                $ext       = strtolower( $item->getExtension() );
+                if ( strpos( $path_norm, '/node_modules/' ) !== false || strpos( $path_norm, '/.git/' ) !== false || in_array( $ext, [ 'log', 'zip', 'gz', 'wpress' ], true ) ) {
                     continue;
                 }
                 $fsize = (int) $item->getSize();

@@ -43,7 +43,7 @@ class ZYCOM_Rocket_Settings {
             'delay_js_timeout'          => 5,
             'delay_js_excludes'         => "jquery\nwc-checkout\nwc-add-to-cart\ncheckout\nstripe\nbkash\nnagad\nsslcommerz",
             'defer_js_enabled'          => true,
-            'defer_js_excludes'         => "jquery-core\njquery.min.js\nwp-i18n",
+            'defer_js_excludes'         => "jquery-core\njquery.min.js\njquery-migrate\nunderscore\nwp-hooks\nwp-i18n\nwc-checkout\nwc-cart",
             'minify_css_enabled'        => true,
             'async_css_enabled'         => false,
             'optimize_google_fonts'     => true,

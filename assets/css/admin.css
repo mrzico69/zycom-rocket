@@ -1,0 +1,88 @@
+/* ZYCOM Rocket — Clean WordPress Performance Admin UI */
+.zyr-wrap { max-width: 1280px; margin: 18px 20px 40px 0; color: #1e293b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.zyr-wrap * { box-sizing: border-box; }
+.zyr-toast { position: fixed; right: 24px; bottom: 24px; background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 8px; font-size: 13px; opacity: 0; pointer-events: none; transform: translateY(10px); transition: all .2s ease; z-index: 99999; box-shadow: 0 10px 25px rgba(0,0,0,.2); }
+.zyr-toast.show { opacity: 1; transform: translateY(0); }
+.zyr-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; }
+.zyr-brand { display: flex; align-items: center; gap: 12px; }
+.zyr-logo { width: 40px; height: 40px; border-radius: 10px; background: #f0fdfa; border: 1px solid #ccfbf1; display: flex; align-items: center; justify-content: center; }
+.zyr-title-row { display: flex; align-items: center; gap: 8px; }
+.zyr-title-row h1 { margin: 0; padding: 0; font-size: 19px; font-weight: 600; color: #0f172a; }
+.zyr-ver { font-size: 11px; font-weight: 600; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; padding: 2px 8px; border-radius: 999px; }
+.zyr-sub { margin: 3px 0 0; font-size: 13px; color: #64748b; }
+.zyr-top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.zyr-pill-status { font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; }
+.zyr-pill-status.ok { background: #dcfce7; color: #166534; }
+.zyr-pill-status.warn { background: #fef3c7; color: #92400e; }
+.zyr-tabs { display: flex; gap: 4px; border-bottom: 1px solid #e2e8f0; margin-bottom: 16px; overflow-x: auto; }
+.zyr-tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 14px; font-size: 13.5px; font-weight: 500; color: #64748b; cursor: pointer; white-space: nowrap; }
+.zyr-tab:hover { color: #0f172a; }
+.zyr-tab.active { color: #0f766e; border-bottom-color: #0f766e; font-weight: 600; }
+.zyr-panel { display: none; }
+.zyr-panel.active { display: block; }
+.zyr-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+.zyr-kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px 17px; }
+.zyr-kpi span { display: block; font-size: 12px; color: #64748b; margin-bottom: 4px; }
+.zyr-kpi strong { display: block; font-size: 22px; color: #0f172a; }
+.zyr-kpi small { font-size: 11.5px; color: #94a3b8; }
+.zyr-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.zyr-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+.zyr-card h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: #0f172a; padding-bottom: 9px; border-bottom: 1px solid #f1f5f9; }
+.zyr-sub-h { font-size: 13.5px; margin: 16px 0 8px; }
+.zyr-hint-top { font-size: 12.5px; color: #64748b; margin: 0 0 12px; }
+.zyr-hint { font-size: 12px; color: #64748b; margin-top: 8px; }
+.zyr-preset-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.zyr-preset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.zyr-preset.rec { border-color: #99f6e4; background: #f0fdfa; }
+.zyr-preset strong { font-size: 13.5px; color: #0f172a; }
+.zyr-preset small { font-size: 11.5px; color: #475569; line-height: 1.45; flex: 1; }
+.zyr-btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.zyr-btn { display: inline-flex; align-items: center; justify-content: center; height: 34px; padding: 0 13px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid transparent; text-decoration: none; }
+.zyr-btn-xs { height: 27px; padding: 0 9px; font-size: 12px; }
+.zyr-btn-lg { height: 40px; padding: 0 22px; font-size: 14px; }
+.zyr-btn-primary { background: #0f766e; color: #fff; }
+.zyr-btn-primary:hover { background: #0d665f; }
+.zyr-btn-ghost { background: #fff; color: #334155; border-color: #cbd5e1; }
+.zyr-btn-ghost:hover { background: #f8fafc; border-color: #94a3b8; }
+.zyr-btn-danger { background: #fff; color: #b91c1c; border-color: #fecaca; }
+.zyr-btn-danger:hover { background: #fef2f2; }
+.zyr-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 11px; border: 1px solid #f1f5f9; background: #f8fafc; border-radius: 8px; margin-bottom: 10px; cursor: pointer; }
+.zyr-switch-text strong { display: block; font-size: 13px; font-weight: 500; color: #0f172a; }
+.zyr-switch-text small { display: block; font-size: 11.5px; color: #64748b; margin-top: 2px; }
+.zyr-switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+.zyr-switch input { opacity: 0; width: 0; height: 0; }
+.zyr-slider { position: absolute; inset: 0; background: #cbd5e1; border-radius: 999px; transition: background .2s ease; }
+.zyr-slider::before { content: ""; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: transform .2s ease; }
+.zyr-switch input:checked + .zyr-slider { background: #0f766e; }
+.zyr-switch input:checked + .zyr-slider::before { transform: translateX(18px); }
+.zyr-field { margin-bottom: 11px; }
+.zyr-field label { display: block; font-size: 12.5px; font-weight: 500; color: #334155; margin-bottom: 4px; }
+.zyr-field input, .zyr-field select, .zyr-field textarea { width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: #fff; }
+.zyr-field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.zyr-save-bar { position: sticky; bottom: 12px; background: rgba(255,255,255,.94); border: 1px solid #e2e8f0; padding: 12px 16px; border-radius: 10px; display: flex; justify-content: flex-end; box-shadow: 0 4px 14px rgba(15,23,42,.08); }
+.zyr-status-list { margin-top: 14px; border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 12.5px; display: grid; gap: 6px; }
+.zyr-status-list div { display: flex; justify-content: space-between; color: #475569; }
+.zyr-progress-wrap { margin-top: 12px; }
+.zyr-bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.zyr-fill { height: 100%; width: 0%; background: #0f766e; transition: width .2s ease; }
+.zyr-steps { margin: 0 0 14px 18px; font-size: 12.5px; color: #475569; line-height: 1.6; }
+.zyr-table-wrap { overflow-x: auto; }
+.zyr-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.zyr-table th, .zyr-table td { padding: 9px 10px; border-bottom: 1px solid #f1f5f9; text-align: left; }
+.zyr-table th { font-size: 11px; text-transform: uppercase; color: #64748b; background: #f8fafc; }
+.zyr-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.zyr-badge.ok, .zyr-badge.pass { background: #dcfce7; color: #166534; }
+.zyr-badge.warn { background: #fef3c7; color: #92400e; }
+.zyr-badge.fail, .zyr-badge.critical { background: #fee2e2; color: #b91c1c; }
+.zyr-health-out { margin-top: 12px; display: grid; gap: 8px; }
+.zyr-hc { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; background: #f8fafc; }
+.zyr-hc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.zyr-modal { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 99999; }
+.zyr-modal.open { display: flex; }
+.zyr-modal-box { background: #fff; border-radius: 10px; max-width: 720px; width: 100%; max-height: 80vh; display: flex; flex-direction: column; overflow: hidden; }
+.zyr-modal-head { padding: 12px 16px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+.zyr-modal-body { padding: 12px; overflow: auto; font-family: monospace; font-size: 12px; background: #0f172a; color: #e2e8f0; }
+.zyr-code-line { display: flex; gap: 10px; padding: 2px 6px; }
+.zyr-code-line.active { background: rgba(239,68,68,.25); }
+.zyr-code-num { color: #94a3b8; user-select: none; min-width: 34px; }
+@media (max-width: 960px) { .zyr-kpis, .zyr-grid-2, .zyr-preset-grid { grid-template-columns: 1fr; } }
